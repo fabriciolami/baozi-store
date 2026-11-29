@@ -1,9 +1,7 @@
 package br.com.baozistore.model;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
-import java.time.LocalDate;
 import java.math.BigDecimal;
-import com.fasterxml.jackson.annotation.JsonIgnore;
 @Entity
 @Table(name="produtos")
 public class Produto {

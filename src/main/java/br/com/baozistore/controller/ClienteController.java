@@ -8,6 +8,7 @@ import org.springframework.web.server.ResponseStatusException;
 import org.springframework.dao.DataIntegrityViolationException;
 import java.util.List;
 import java.net.URI;
+import static java.util.Objects.requireNonNull;
 @RestController
 @RequestMapping("/api/clientes")
 public class ClienteController {
@@ -17,12 +18,12 @@ public class ClienteController {
  @PostMapping
  public ResponseEntity<Cliente> criar(@Valid @RequestBody Cliente dados) {
 
-  Cliente salvo=repo.save(dados);
-  return ResponseEntity.created(URI.create("/api/clientes/"+salvo.getId())).body(salvo);
+  Cliente salvo=repo.save(requireNonNull(dados));
+  return ResponseEntity.created(requireNonNull(URI.create("/api/clientes/"+salvo.getId()))).body(salvo);
  }
  @GetMapping public List<Cliente> listar() { return repo.findAll(); }
  @GetMapping("/{id}") public Cliente buscar(@PathVariable Long id) {
-  return repo.findById(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND,"Registro não encontrado"));
+  return repo.findById(requireNonNull(id)).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND,"Registro não encontrado"));
  }
  @PutMapping("/{id}") public Cliente atualizar(@PathVariable Long id, @Valid @RequestBody Cliente dados) {
   Cliente atual=buscar(id);
@@ -35,7 +36,7 @@ public class ClienteController {
  public void excluir(@PathVariable Long id) {
   Cliente atual=buscar(id);
   if (pedidos.existsByClienteId(id)) throw new ResponseStatusException(HttpStatus.CONFLICT, "Registro possui pedidos vinculados");
-  try { repo.delete(atual); repo.flush(); } catch (DataIntegrityViolationException e) { throw new ResponseStatusException(HttpStatus.CONFLICT,"Registro possui vínculos"); }
+  try { repo.delete(requireNonNull(atual)); repo.flush(); } catch (DataIntegrityViolationException e) { throw new ResponseStatusException(HttpStatus.CONFLICT,"Registro possui vínculos"); }
  }
 
 }

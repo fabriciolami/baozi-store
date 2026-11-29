@@ -8,6 +8,7 @@ import org.springframework.web.server.ResponseStatusException;
 import org.springframework.dao.DataIntegrityViolationException;
 import java.util.List;
 import java.net.URI;
+import static java.util.Objects.requireNonNull;
 @RestController
 @RequestMapping("/api/pedidos")
 public class PedidoController {
@@ -18,12 +19,12 @@ public class PedidoController {
  @PostMapping
  public ResponseEntity<Pedido> criar(@Valid @RequestBody Pedido dados) {
   validar(dados);
-  Pedido salvo=repo.save(dados);
-  return ResponseEntity.created(URI.create("/api/pedidos/"+salvo.getId())).body(salvo);
+  Pedido salvo=repo.save(requireNonNull(dados));
+  return ResponseEntity.created(requireNonNull(URI.create("/api/pedidos/"+salvo.getId()))).body(salvo);
  }
  @GetMapping public List<Pedido> listar() { return repo.findAll(); }
  @GetMapping("/{id}") public Pedido buscar(@PathVariable Long id) {
-  return repo.findById(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND,"Registro não encontrado"));
+  return repo.findById(requireNonNull(id)).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND,"Registro não encontrado"));
  }
  @PutMapping("/{id}") public Pedido atualizar(@PathVariable Long id, @Valid @RequestBody Pedido dados) {
   Pedido atual=buscar(id);
@@ -37,11 +38,11 @@ public class PedidoController {
  public void excluir(@PathVariable Long id) {
   Pedido atual=buscar(id);
 
-  try { repo.delete(atual); repo.flush(); } catch (DataIntegrityViolationException e) { throw new ResponseStatusException(HttpStatus.CONFLICT,"Registro possui vínculos"); }
+  try { repo.delete(requireNonNull(atual)); repo.flush(); } catch (DataIntegrityViolationException e) { throw new ResponseStatusException(HttpStatus.CONFLICT,"Registro possui vínculos"); }
  }
  private void validar(Pedido dados) {
-  if (!clientes.existsById(dados.getClienteId())) throw new ResponseStatusException(HttpStatus.NOT_FOUND,"Cliente não encontrado");
-  Produto produto=produtos.findById(dados.getProdutoId()).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND,"Produto não encontrado"));
+  if (!clientes.existsById(requireNonNull(dados.getClienteId()))) throw new ResponseStatusException(HttpStatus.NOT_FOUND,"Cliente não encontrado");
+  Produto produto=produtos.findById(requireNonNull(dados.getProdutoId())).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND,"Produto não encontrado"));
   if (!produto.getEstoque()) throw new ResponseStatusException(HttpStatus.CONFLICT,"Produto indisponível");
  }
 }

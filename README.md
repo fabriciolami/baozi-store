@@ -1,56 +1,118 @@
-# Baozi Store — API REST
+# Baozi Store
 
-Projeto acadêmico de Desenvolvimento Web Back-End (UNINTER).
+API REST para gerenciamento de clientes, produtos e pedidos de uma loja de pão chinês. Projeto acadêmico da disciplina de Desenvolvimento Web Back-End da UNINTER.
 
 Aluno: Fabricio Lami. RU: 5192232.
 
+## Tecnologias
+
+- Java 17 e Spring Boot 4.1.3.
+- Spring Web MVC, Spring Data JPA e Jakarta Validation.
+- H2 com persistência em arquivo e perfil de configuração para MySQL.
+- Maven e Postman.
+
+## Recursos
+
+| Entidade | Atributos                            |
+| -------- | ------------------------------------ |
+| Cliente  | id, nome, clienteDesde               |
+| Produto  | id, nome, preco, estoque             |
+| Pedido   | id, clienteId, produtoId, quantidade |
+
+Cada pedido está vinculado a um cliente e a um produto. Os identificadores são gerados pelo banco de dados. O atributo `estoque` indica a disponibilidade do produto.
+
+## Endpoints
+
+URL base: `http://localhost:8080`.
+
+| Método | Clientes           | Produtos           | Pedidos           | Status de sucesso |
+| ------- | ------------------ | ------------------ | ----------------- | ----------------- |
+| POST    | /api/clientes      | /api/produtos      | /api/pedidos      | 201               |
+| GET     | /api/clientes      | /api/produtos      | /api/pedidos      | 200               |
+| GET     | /api/clientes/{id} | /api/produtos/{id} | /api/pedidos/{id} | 200               |
+| PUT     | /api/clientes/{id} | /api/produtos/{id} | /api/pedidos/{id} | 200               |
+| DELETE  | /api/clientes/{id} | /api/produtos/{id} | /api/pedidos/{id} | 204               |
+
+[ ]
+
+**Collections**
+
+**Environments**### No items in this panel
+
+**Documents**
+
+**Specs**
+
+**Mocks**
+
+**Datasets**
+
+**Toolsets**
+
+**Flows**
+
+**Environment**
+
+[ ]
+
+{{baseUrl}}/api/clientes/{{clienteId}}
+
+* **Docs**
+* **Params**
+* **Authorization**
+* **Headers**6
+* **Body**
+* **Scripts**
+* **Settings**
+
+**pm.**test**(**"HTTP 204"**, () **=>** pm.response.to.have.**status**(**204**));**
+
+**204**No Content
+
+**9 ms**
+
+**104 B**
+
+**AI**
+
+#### New Chat
+
+#### Start using Agent Mode!
+
+**Your plan includes** **100 AI credits** **per month to use Agent Mode.**
+
+**Baozi Store - Trabalho ADS**
+
+**1**
+
+Need help with the next steps?
+
+* 
+* 
+* 
+* 
+* 
+* 
+* 
+* 
+* 
+* 
+* 
+* 
+* 
+* 
+* []()
+* [](
+
+Dados inválidos retornam HTTP 400; registros inexistentes retornam HTTP 404. Produtos indisponíveis e tentativas de exclusão de clientes ou produtos vinculados a pedidos retornam HTTP 409.
+
+## Organização
+
+- `model`: entidades, relacionamentos e validação dos atributos.
+- `repository`: acesso e persistência dos dados.
+- `controller`: operações HTTP e regras de integridade dos registros.
+- `src/main/resources`: configurações da aplicação e do banco de dados.
+- `postman`: coleção com as 15 requisições da API.
+- `diagrama-caso-de-uso.png`: diagrama das operações do sistema.
+
 Repositório: https://github.com/fabriciolami/baozi-store
-
-## Executar no Windows
-
-Instale JDK 17 ou 21, Maven 3.9+ e Postman. Abra a pasta no VS Code e execute no terminal:
-
-Execute os comandos na pasta `baozi-store`, onde está o arquivo `pom.xml`.
-
-```powershell
-java -version
-mvn -version
-mvn spring-boot:run
-```
-
-O H2 cria o banco relacional persistente automaticamente em `data/`. O servidor usa a porta 8080. Alternativamente, com MySQL instalado e usuário com permissão para criar o banco:
-
-```powershell
-$env:DB_USER="root"
-$env:DB_PASSWORD="SUA_SENHA"
-mvn spring-boot:run '-Dspring-boot.run.profiles=mysql'
-```
-
-## Postman
-
-Importe `postman/Baozi Store.postman_collection.json`. A variável `RU` já está configurada como `5192232`, e o nome utilizado nas requisições é `Fabricio5192232`. Execute cada requisição na ordem da coleção, tirando um print de cada (15 ao todo, incluindo os PUT opcionais). Os POST guardam os IDs automaticamente. Não repita um POST sem necessidade. DELETE deve começar por Pedido, depois Produto e Cliente. O DELETE retorna 204 sem corpo. Salve os prints no relatório editável e exporte em PDF.
-
-### Validação executada em 29 de novembro de 2026
-
-O comando `mvn -B clean verify` compilou os 10 arquivos Java e gerou o JAR com sucesso, usando JDK 17.0.16 e Maven 3.10.2. O projeto ainda não contém testes unitários.
-
-A coleção completa foi executada com Newman contra uma instância local isolada da API, na porta 8081, usando H2 em memória. As 15 requisições e as 15 verificações de status HTTP passaram: POST retornou 201, GET e PUT retornaram 200 e DELETE retornou 204.
-
-Os resultados observados e os corpos das respostas estão em [`validacao/resultados.json`](validacao/resultados.json).
-
-Essa validação não substitui as 15 capturas da interface do Postman exigidas para o relatório. A execução normal continua usando a porta 8080 e o banco persistente em `data/`.
-
-## GitHub
-
-O repositório do projeto é `https://github.com/fabriciolami/baozi-store`. Para uma primeira publicação a partir de uma cópia ainda sem Git, execute na pasta do projeto:
-
-```powershell
-git init
-git add .
-git commit -m "Implementa API REST Baozi Store"
-git branch -M main
-git remote add origin https://github.com/fabriciolami/baozi-store.git
-git push -u origin main
-```
-
-Use a URL real acima no relatório. Nunca publique credenciais. Antes da entrega, inclua as capturas reais do Postman no relatório editável e exporte a versão concluída em PDF.

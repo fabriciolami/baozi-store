@@ -8,6 +8,7 @@ import org.springframework.web.server.ResponseStatusException;
 import org.springframework.dao.DataIntegrityViolationException;
 import java.util.List;
 import java.net.URI;
+import static java.util.Objects.requireNonNull;
 @RestController
 @RequestMapping("/api/produtos")
 public class ProdutoController {
@@ -17,12 +18,12 @@ public class ProdutoController {
  @PostMapping
  public ResponseEntity<Produto> criar(@Valid @RequestBody Produto dados) {
 
-  Produto salvo=repo.save(dados);
-  return ResponseEntity.created(URI.create("/api/produtos/"+salvo.getId())).body(salvo);
+  Produto salvo=repo.save(requireNonNull(dados));
+  return ResponseEntity.created(requireNonNull(URI.create("/api/produtos/"+salvo.getId()))).body(salvo);
  }
  @GetMapping public List<Produto> listar() { return repo.findAll(); }
  @GetMapping("/{id}") public Produto buscar(@PathVariable Long id) {
-  return repo.findById(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND,"Registro não encontrado"));
+  return repo.findById(requireNonNull(id)).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND,"Registro não encontrado"));
  }
  @PutMapping("/{id}") public Produto atualizar(@PathVariable Long id, @Valid @RequestBody Produto dados) {
   Produto atual=buscar(id);
@@ -36,7 +37,7 @@ public class ProdutoController {
  public void excluir(@PathVariable Long id) {
   Produto atual=buscar(id);
   if (pedidos.existsByProdutoId(id)) throw new ResponseStatusException(HttpStatus.CONFLICT, "Registro possui pedidos vinculados");
-  try { repo.delete(atual); repo.flush(); } catch (DataIntegrityViolationException e) { throw new ResponseStatusException(HttpStatus.CONFLICT,"Registro possui vínculos"); }
+  try { repo.delete(requireNonNull(atual)); repo.flush(); } catch (DataIntegrityViolationException e) { throw new ResponseStatusException(HttpStatus.CONFLICT,"Registro possui vínculos"); }
  }
 
 }
