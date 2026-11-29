@@ -1,0 +1,208 @@
+{
+  "executado_em": "2026-11-29T16:39:48.250000-03:00",
+  "executor": "Newman",
+  "banco": "H2 em memória",
+  "porta": 8081,
+  "requisicoes": 15,
+  "verificacoes": 15,
+  "falhas": 0,
+  "resultados": [
+    {
+      "ordem": 1,
+      "nome": "POST Cliente",
+      "metodo": "POST",
+      "rota": "/api/clientes",
+      "status": 201,
+      "verificacoes_aprovadas": true,
+      "resposta": {
+        "id": 2,
+        "nome": "Fabricio5192232",
+        "clienteDesde": "2026-11-29"
+      }
+    },
+    {
+      "ordem": 2,
+      "nome": "POST Produto",
+      "metodo": "POST",
+      "rota": "/api/produtos",
+      "status": 201,
+      "verificacoes_aprovadas": true,
+      "resposta": {
+        "id": 2,
+        "nome": "Baozi de carne",
+        "preco": 8.5,
+        "estoque": true
+      }
+    },
+    {
+      "ordem": 3,
+      "nome": "POST Pedido",
+      "metodo": "POST",
+      "rota": "/api/pedidos",
+      "status": 201,
+      "verificacoes_aprovadas": true,
+      "resposta": {
+        "id": 2,
+        "clienteId": 2,
+        "produtoId": 2,
+        "quantidade": 3
+      }
+    },
+    {
+      "ordem": 4,
+      "nome": "GET Cliente",
+      "metodo": "GET",
+      "rota": "/api/clientes",
+      "status": 200,
+      "verificacoes_aprovadas": true,
+      "resposta": [
+        {
+          "id": 2,
+          "nome": "Fabricio5192232",
+          "clienteDesde": "2026-11-29"
+        }
+      ]
+    },
+    {
+      "ordem": 5,
+      "nome": "GET Cliente por ID",
+      "metodo": "GET",
+      "rota": "/api/clientes/{id}",
+      "status": 200,
+      "verificacoes_aprovadas": true,
+      "resposta": {
+        "id": 2,
+        "nome": "Fabricio5192232",
+        "clienteDesde": "2026-11-29"
+      }
+    },
+    {
+      "ordem": 6,
+      "nome": "GET Produto",
+      "metodo": "GET",
+      "rota": "/api/produtos",
+      "status": 200,
+      "verificacoes_aprovadas": true,
+      "resposta": [
+        {
+          "id": 2,
+          "nome": "Baozi de carne",
+          "preco": 8.5,
+          "estoque": true
+        }
+      ]
+    },
+    {
+      "ordem": 7,
+      "nome": "GET Produto por ID",
+      "metodo": "GET",
+      "rota": "/api/produtos/{id}",
+      "status": 200,
+      "verificacoes_aprovadas": true,
+      "resposta": {
+        "id": 2,
+        "nome": "Baozi de carne",
+        "preco": 8.5,
+        "estoque": true
+      }
+    },
+    {
+      "ordem": 8,
+      "nome": "GET Pedido",
+      "metodo": "GET",
+      "rota": "/api/pedidos",
+      "status": 200,
+      "verificacoes_aprovadas": true,
+      "resposta": [
+        {
+          "id": 2,
+          "clienteId": 2,
+          "produtoId": 2,
+          "quantidade": 3
+        }
+      ]
+    },
+    {
+      "ordem": 9,
+      "nome": "GET Pedido por ID",
+      "metodo": "GET",
+      "rota": "/api/pedidos/{id}",
+      "status": 200,
+      "verificacoes_aprovadas": true,
+      "resposta": {
+        "id": 2,
+        "clienteId": 2,
+        "produtoId": 2,
+        "quantidade": 3
+      }
+    },
+    {
+      "ordem": 10,
+      "nome": "PUT Cliente por ID",
+      "metodo": "PUT",
+      "rota": "/api/clientes/{id}",
+      "status": 200,
+      "verificacoes_aprovadas": true,
+      "resposta": {
+        "id": 2,
+        "nome": "Fabricio5192232",
+        "clienteDesde": "2026-11-29"
+      }
+    },
+    {
+      "ordem": 11,
+      "nome": "PUT Produto por ID",
+      "metodo": "PUT",
+      "rota": "/api/produtos/{id}",
+      "status": 200,
+      "verificacoes_aprovadas": true,
+      "resposta": {
+        "id": 2,
+        "nome": "Baozi de carne",
+        "preco": 8.5,
+        "estoque": true
+      }
+    },
+    {
+      "ordem": 12,
+      "nome": "PUT Pedido por ID",
+      "metodo": "PUT",
+      "rota": "/api/pedidos/{id}",
+      "status": 200,
+      "verificacoes_aprovadas": true,
+      "resposta": {
+        "id": 2,
+        "clienteId": 2,
+        "produtoId": 2,
+        "quantidade": 3
+      }
+    },
+    {
+      "ordem": 13,
+      "nome": "DELETE Pedido por ID",
+      "metodo": "DELETE",
+      "rota": "/api/pedidos/{id}",
+      "status": 204,
+      "verificacoes_aprovadas": true,
+      "resposta": null
+    },
+    {
+      "ordem": 14,
+      "nome": "DELETE Produto por ID",
+      "metodo": "DELETE",
+      "rota": "/api/produtos/{id}",
+      "status": 204,
+      "verificacoes_aprovadas": true,
+      "resposta": null
+    },
+    {
+      "ordem": 15,
+      "nome": "DELETE Cliente por ID",
+      "metodo": "DELETE",
+      "rota": "/api/clientes/{id}",
+      "status": 204,
+      "verificacoes_aprovadas": true,
+      "resposta": null
+    }
+  ]
+}
